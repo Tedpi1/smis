@@ -22,11 +22,25 @@ Route::get('/home', function(){
 });
 
 Route::prefix('details')->group(function(){
-    Route::get('student', function(){
-        return "<h1>Student Details</h1>";
+    Route::get('student/{id}', function($id){
+        return "<h1>Student Details for ID: $id</h1>";
     })->name('student.details');
 
-    Route::get('teacher', function(){
-        return "<h1>Teacher Details</h1>";
+    Route::get('teacher/{id}', function($id){
+        return "<h1>Teacher Details for ID: $id</h1>";
     })->name('teacher.details');
+});
+Route::get('about', function(){
+    $name = "John Doe";
+    $email = "johndoe@example.com";
+    // return view('about')->with('name', $name)
+    //             ->with('email', $email);
+    // return view('about', compact('name', 'email'));
+    return view('about', ['name' => $name, 'email' => $email]);
+});
+
+Route::view('contact', 'contact', ['name' => 'Jane Doe', 'email' => 'janedoe@example.com']);
+
+Route::fallback(function(){
+    return "<h1>404 Not Found</h1>";
 });
