@@ -32,11 +32,11 @@ Route::prefix('details')->group(function(){
 });
 Route::get('about', function(){
     $name = "John Doe";
-    $email = "johndoe@example.com";
+    $age = 10;
     // return view('about')->with('name', $name)
-    //             ->with('email', $email);
-    // return view('about', compact('name', 'email'));
-    return view('about', ['name' => $name, 'email' => $email]);
+    //             ->with('age', $age);
+    // return view('about', compact('name', 'age'));
+    return view('about', ['name' => $name, 'age' => $age]);
 });
 
 Route::view('contact', 'contact', ['name' => 'Jane Doe', 'email' => 'janedoe@example.com']);
